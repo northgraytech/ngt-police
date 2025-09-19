@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NGT Police Job</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div id="police-menu" class="menu-container">
+        <div class="menu-header">
+            <div class="header-info">
+                <h1><i class="fas fa-shield-alt"></i> Police Department</h1>
+                <div class="officer-info">
+                    <span id="officer-name">Officer Name</span>
+                    <span id="officer-grade">Rank</span>
+                </div>
+            </div>
+            <button id="close-menu" class="close-btn">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <div class="menu-content">
+            <!-- Navigation Tabs -->
+            <div class="tab-navigation">
+                <button class="tab-btn active" data-tab="actions">
+                    <i class="fas fa-handcuffs"></i>
+                    Actions
+                </button>
+                <button class="tab-btn" data-tab="sarge-view">
+                    <i class="fas fa-users"></i>
+                    Supervisor
+                </button>
+                <button class="tab-btn" data-tab="certifications">
+                    <i class="fas fa-certificate"></i>
+                    Certifications
+                </button>
+                <button class="tab-btn" data-tab="subdivisions">
+                    <i class="fas fa-sitemap"></i>
+                    Subdivisions
+                </button>
+                <button class="tab-btn" data-tab="arrest-log">
+                    <i class="fas fa-clipboard-list"></i>
+                    Arrest Log
+                </button>
+                <button class="tab-btn boss-only" data-tab="boss-menu" style="display: none;">
+                    <i class="fas fa-crown"></i>
+                    Boss Menu
+                </button>
+            </div>
+
+            <!-- Actions Tab -->
+            <div id="actions-tab" class="tab-content active">
+                <div class="duty-status">
+                    <button id="duty-toggle" class="duty-btn off">
+                        <i class="fas fa-power-off"></i>
+                        <span>Go On Duty</span>
+                    </button>
+                </div>
+
+                <div class="actions-grid">
+                    <button class="action-btn" data-action="cuff">
+                        <i class="fas fa-handcuffs"></i>
+                        <span>Handcuff</span>
+                    </button>
+                    <button class="action-btn" data-action="escort">
+                        <i class="fas fa-hand-holding"></i>
+                        <span>Escort</span>
+                    </button>
+                    <button class="action-btn" data-action="search">
+                        <i class="fas fa-search"></i>
+                        <span>Search</span>
+                    </button>
+                    <button class="action-btn" data-action="frisk">
+                        <i class="fas fa-hand-paper"></i>
+                        <span>Frisk</span>
+                    </button>
+                    <button class="action-btn" data-action="drag">
+                        <i class="fas fa-arrows-alt"></i>
+                        <span>Drag</span>
+                    </button>
+                    <button class="action-btn" data-action="spike">
+                        <i class="fas fa-road"></i>
+                        <span>Spike Strip</span>
+                    </button>
+                    <button class="action-btn" data-action="impound">
+                        <i class="fas fa-car"></i>
+                        <span>Impound</span>
+                    </button>
+                    <button class="action-btn" data-action="evidence">
+                        <i class="fas fa-box"></i>
+                        <span>Evidence</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Supervisor View Tab -->
+            <div id="sarge-view-tab" class="tab-content">
+                <div class="roster-header">
+                    <h3><i class="fas fa-users"></i> On-Duty Officers</h3>
+                    <div class="roster-stats">
+                        <span id="total-officers">0 Officers Online</span>
+                    </div>
+                </div>
+                <div id="duty-roster" class="roster-list">
+                    <!-- Dynamic content -->
+                </div>
+            </div>
+
+            <!-- Certifications Tab -->
+            <div id="certifications-tab" class="tab-content">
+              <div class="cert-header">
+                <h3><i class="fas fa-certificate"></i> My Certifications</h3>
+                <button id="refresh-certs" class="refresh-btn">
+                    <i class="fas fa-sync-alt"></i>
+                    Refresh
+                </button>
+            </div>
+            <div id="certifications-list" class="cert-list">
+                <!-- Dynamic content -->
+            </div>
+        </div>
+
+        <!-- Subdivisions Tab -->
+        <div id="subdivisions-tab" class="tab-content">
+            <div class="subdiv-header">
+                <h3><i class="fas fa-sitemap"></i> My Subdivisions</h3>
+                <button id="refresh-subdivisions" class="refresh-btn">
+                    <i class="fas fa-sync-alt"></i>
+                    Refresh
+                </button>
+            </div>
+            <div id="subdivisions-list" class="subdiv-list">
+                <!-- Dynamic content -->
+            </div>
+        </div>
+
+        <!-- Arrest Log Tab -->
+        <div id="arrest-log-tab" class="tab-content">
+            <div class="log-header">
+                <h3><i class="fas fa-clipboard-list"></i> Recent Arrests</h3>
+                <button id="refresh-arrests" class="refresh-btn">
+                    <i class="fas fa-sync-alt"></i>
+                    Refresh
+                </button>
+            </div>
+            <div id="arrest-log-list" class="log-list">
+                <!-- Dynamic content -->
+            </div>
+        </div>
+
+        <!-- Boss Menu Tab -->
+        <div id="boss-menu-tab" class="tab-content">
+            <div class="boss-header">
+                <h3><i class="fas fa-crown"></i> Management Panel</h3>
+            </div>
+            
+            <div class="boss-sections">
+                <div class="boss-section">
+                    <h4><i class="fas fa-user-plus"></i> Employee Management</h4>
+                    <div class="boss-actions">
+                        <button class="boss-btn" data-boss-action="hire">
+                            <i class="fas fa-user-plus"></i>
+                            Hire Nearby Player
+                        </button>
+                        <button class="boss-btn" data-boss-action="manage-employees">
+                            <i class="fas fa-users-cog"></i>
+                            Manage Employees
+                        </button>
+                    </div>
+                </div>
+
+                <div class="boss-section">
+                    <h4><i class="fas fa-certificate"></i> Certification Management</h4>
+                    <div class="boss-actions">
+                        <button class="boss-btn" data-boss-action="add-cert">
+                            <i class="fas fa-plus"></i>
+                            Add Certification
+                        </button>
+                        <button class="boss-btn" data-boss-action="manage-certs">
+                            <i class="fas fa-list"></i>
+                            Manage Certifications
+                        </button>
+                    </div>
+                </div>
+
+                <div class="boss-section">
+                    <h4><i class="fas fa-sitemap"></i> Subdivision Management</h4>
+                    <div class="boss-actions">
+                        <button class="boss-btn" data-boss-action="create-subdiv">
+                            <i class="fas fa-plus"></i>
+                            Create Subdivision
+                        </button>
+                        <button class="boss-btn" data-boss-action="manage-subdivs">
+                            <i class="fas fa-list"></i>
+                            Manage Subdivisions
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="employee-management" class="management-panel" style="display: none;">
+                <div class="panel-header">
+                    <h4>Employee Management</h4>
+                    <button class="back-btn" data-back="boss-sections">
+                        <i class="fas fa-arrow-left"></i>
+                        Back
+                    </button>
+                </div>
+                <div id="employees-list" class="employees-grid">
+                    <!-- Dynamic content -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal for confirmations -->
+<div id="confirmation-modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 id="modal-title">Confirm Action</h3>
+            <button id="modal-close" class="close-btn">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="modal-body">
+            <p id="modal-message">Are you sure you want to perform this action?</p>
+        </div>
+        <div class="modal-footer">
+            <button id="modal-confirm" class="confirm-btn">Confirm</button>
+            <button id="modal-cancel" class="cancel-btn">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<!-- Input Modal -->
+<div id="input-modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 id="input-modal-title">Input Required</h3>
+            <button id="input-modal-close" class="close-btn">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="modal-body">
+            <div class="input-group">
+                <label id="input-label">Input:</label>
+                <input type="text" id="input-field" placeholder="Enter value...">
+            </div>
+            <div class="input-group" id="select-group" style="display: none;">
+                <label id="select-label">Select:</label>
+                <select id="select-field">
+                    <!-- Dynamic options -->
+                </select>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button id="input-confirm" class="confirm-btn">Confirm</button>
+            <button id="input-cancel" class="cancel-btn">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+                
